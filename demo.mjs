@@ -2,11 +2,12 @@ import { questions } from './questions.mjs';
 const root = document.querySelector('#app-screen');
 const themePicker = document.querySelector('#theme');
 const key = 'svaha-v47-public-demo-2027-01';
-const initial = () => ({route:'welcome',theme:'day',profile:'anna',age:false,phone:false,email:false,photo:false,video:false,
+const initial = () => ({route:'intro',introSeen:false,theme:'day',profile:'anna',age:false,phone:false,email:false,photo:false,video:false,
   answers:[],q:0,confirmed:false,selected:null,interested:false,mutual:false,ownActivation:false,otherActivation:false,
   messages:[],paused:false,blocked:false,report:false,photoConsent:false,videoConsent:false});
 let S=initial();
 try { const previous=JSON.parse(sessionStorage.getItem(key)); if(previous&&typeof previous==='object') S={...initial(),...previous}; } catch {}
+if(S.route==='welcome'&&!S.introSeen)S.route='intro';
 const save=()=>{try{sessionStorage.setItem(key,JSON.stringify(S))}catch{}};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const btn=(label,action,primary=false,extra='')=>`<button type="button" class="${primary?'primary-btn wine':'secondary-btn'}" data-action="${action}" ${extra}>${label}</button>`;
@@ -25,9 +26,9 @@ const routeLabels={phone:'1 · Регистрация',otp:'1 · Регистр�
 function applyTheme(v){S.theme=['day','evening','comfort'].includes(v)?v:'day';document.documentElement.dataset.theme=S.theme;themePicker.value=S.theme;const homeTheme=document.querySelector('#home-theme');if(homeTheme)homeTheme.value=S.theme;save()}
 themePicker.addEventListener('change',()=>applyTheme(themePicker.value));
 function goto(route) {
-  const available = ['welcome','trust','phone','otp','email','emailotp','profile','photo','video','qintro','question','review','matching','recommendations','candidate','waiting','mutual','activation','chat','media','meeting','safety','account','done'];
+  const available = ['intro','welcome','trust','phone','otp','email','emailotp','profile','photo','video','qintro','question','review','matching','recommendations','candidate','waiting','mutual','activation','chat','media','meeting','safety','account','done'];
   if(!available.includes(route))route='welcome';
-  S.route=route;save();render();root.focus({preventScroll:true});window.scrollTo(0,0);
+  S.route=route;if(route==='welcome')S.introSeen=true;save();render();root.focus({preventScroll:true});window.scrollTo(0,0);
 }
 function panel(title,content,{navigation=false,help=true}={}){
   root.className='app-screen';
@@ -35,6 +36,21 @@ function panel(title,content,{navigation=false,help=true}={}){
   <p class="demo-step">Демонстрационная среда · только вымышленные данные</p><h1>${title}</h1><p role="status" class="demo-error" id="qa-error"></p>${content}${help?guide:''}${navigation?nav():''}</section>`;
 }
 function showError(t){const e=document.querySelector('#qa-error');if(e)e.textContent=t}
+function intro(){
+  root.className='app-screen welcome-screen';
+  root.innerHTML=`<section class="v47-home demo-intro" aria-label="Вступительный фильм СВАХИ">
+    <div class="demo-home-label">СВАХА · ВСТУПИТЕЛЬНЫЙ ФИЛЬМ · 18+</div>
+    <h1 class="v47-sr-only">Вступительный фильм СВАХИ. Сначала человек. Потом внешность.</h1>
+    <video id="intro-video" class="demo-intro-video" controls muted playsinline preload="metadata" poster="svaha-intro-poster.jpg" aria-label="Вступительный фильм без звука">
+      <source src="svaha-intro.mp4" type="video/mp4">Ваш браузер не поддерживает видео.
+    </video>
+    <div class="demo-intro-actions"><button type="button" class="primary-btn" data-action="intro-play">Смотреть фильм</button><button type="button" class="secondary-btn" data-action="intro-skip">Пропустить</button></div>
+    <p id="intro-status" class="v47-note" role="status">11 секунд · демонстрационная версия без звука</p>
+  </section>`;
+  const v=document.querySelector('#intro-video');
+  v.addEventListener('ended',()=>{S.introSeen=true;goto('welcome')});
+  v.addEventListener('error',()=>{document.querySelector('#intro-status').textContent='Видео не загрузилось. Нажмите «Пропустить», чтобы открыть СВАХУ.'});
+}
 function home(){
   root.className='app-screen welcome-screen';
   root.innerHTML=`<section class="v47-home" aria-label="СВАХА — знакомства для серьёзных отношений">
@@ -43,7 +59,7 @@ function home(){
     <img class="v47-poster" src="svaha-v47-approved-home.png" width="941" height="1672" alt="Утверждённая обложка СВАХИ. Мужчина и женщина без масок, золотой фирменный знак на глубоком синем фоне." fetchpriority="high">
     <button class="v47-start" type="button" data-action="start">Начать знакомство<span aria-hidden="true">→</span></button>
     <button class="v47-login" type="button" data-action="resume">У меня уже есть аккаунт</button></div>
-    <nav class="v47-links" aria-label="Дополнительные действия"><button type="button" data-go="trust">Почему СВАХА</button></nav>
+    <nav class="v47-links" aria-label="Дополнительные действия"><button type="button" data-go="trust">Почему СВАХА</button><button type="button" data-go="intro">Смотреть вступительный фильм</button></nav>
     <p class="v47-note">Вымышленные анкеты. Никаких настоящих SMS, фото, платежей или контактов. Не вводите реальные личные данные.</p>
     <div class="demo-home-tools"><label>Режим <select id="home-theme" class="v47-theme"><option value="day">День</option><option value="evening">Вечер</option><option value="comfort">Комфорт</option></select></label><button type="button" data-action="reset">Начать демо заново</button></div>
   </section>`;document.querySelector('#home-theme').value=S.theme;
@@ -66,7 +82,7 @@ function ready(){return S.phone&&S.email&&S.photo&&S.video&&S.confirmed}
 function personCard(p){return `<article class="qa-candidate-card"><div class="demo-profile"><div class="demo-avatar" aria-hidden="true">${esc(p[1][0])}</div><div><h2>${esc(p[1])}, ${p[2]}</h2><p>${esc(p[3])} · вымышленный профиль</p><small>Фотография скрыта</small></div></div><p>${esc(p[4])}</p><p class="demo-step">Условная рекомендация, не результат алгоритма.</p>${btn('Узнать человека','candidate',true,`data-id="${p[0]}"`)}</article>`;}
 function render(){
   const p=current();
-  if(S.route==='welcome'){home();return}
+  if(S.route==='intro'){intro();return}if(S.route==='welcome'){home();return}
   if(['qintro','question','review'].includes(S.route)&&!S.video){S.route='profile'}
   if(['matching','recommendations','candidate','waiting','mutual','activation','chat','media','meeting','safety','done'].includes(S.route)&&!ready()){S.route='qintro'; if(!S.video)S.route='profile'}
   switch(S.route){
@@ -133,9 +149,11 @@ function render(){
 }
 function action(a,b){
   switch(a){
-    case 'start':S={...initial(),theme:S.theme};goto('phone');break;
+    case 'intro-play':{const v=document.querySelector('#intro-video');if(v){v.play().catch(()=>{document.querySelector('#intro-status').textContent='Не удалось запустить фильм. Можно нажать воспроизведение на видео или пропустить.'});}break}
+    case 'intro-skip':S.introSeen=true;goto('welcome');break;
+    case 'start':S={...initial(),introSeen:true,theme:S.theme};goto('phone');break;
     case 'resume':goto(ready()?'account':S.video?'qintro':S.photo?'video':S.email?'profile':S.phone?'email':'phone');break;
-    case 'reset':S={...initial(),theme:S.theme};save();goto('welcome');break;
+    case 'reset':S={...initial(),introSeen:true,theme:S.theme};save();goto('welcome');break;
     case 'photo-ok':S.photo=true;goto('video');break;
     case 'video-ok':S.video=true;goto('qintro');break;
     case 'question-start':S.q=0;goto('question');break;
