@@ -1,0 +1,121 @@
+/* SVAHA Intelligent Private Luxury — isolated skin for the ORIGINAL V4.6.
+   Keep the approved welcome artwork, markup, interactive routing and permissions unchanged.
+   No burgundy on interior surfaces; never recolour the welcome image. */
+:root{
+ --wine-950:#23272B;--wine-900:#23272B;--wine-850:#303438;--wine-800:#404347;
+ --gold-500:#B8A78F;--gold-400:#D6C6AE;--gold-300:#E9DED0;
+ --ivory:#F7F5F1;--paper:#FFFFFF;--ink:#23272B;--muted:#64666B;
+ --line:#DDD9D2;--glass:rgba(35,39,43,.94);--shadow:0 20px 55px rgba(35,39,43,.13);
+ --success:#287253;--danger:rgb(88 103 117);--r-sm:10px;--r-md:16px;--r-lg:24px;
+}
+body{background:linear-gradient(135deg,#f7f5f1 0%,#e9e5df 100%);color:#23272B}
+.prototype-shell{grid-template-columns:310px minmax(0,1fr)}
+.screen-map{background:#24282C;border-right:1px solid #494a4d}
+.screen-map .map-brand strong{color:#F5F2EC;letter-spacing:.08em}
+.screen-map .map-brand span{color:#C8C4BE}
+.screen-map .map-brand img{max-width:44px;max-height:44px;object-fit:contain}
+.screen-map .screen-link{color:#CCC9C5;border-radius:10px;min-height:42px;font-size:13px}
+.screen-map .screen-link:hover,.screen-map .screen-link.active{background:#F7F5F1;color:#23272B}
+.screen-map .screen-link b{color:#C9B89D}
+.screen-map .screen-link.active b,.screen-map .screen-link:hover b{color:#755F43}
+.screen-map .map-note{color:#B3B0AC}
+.screen-map select,.screen-map .map-reset{background:#373B3F;color:#F7F5F1;border:1px solid #616266}
+.demo-note{background:#3B3E42!important;color:#F5F1E9!important;border-color:#6B6E70!important}
+.stage{background:transparent}
+.stage-top{color:#676866}
+.stage-note{color:#64666B}
+.phone{background:#FFFFFF;border:1px solid #D2CCC3;box-shadow:var(--shadow)}
+.app-screen:not(.welcome-screen){background:#F7F5F1;color:#23272B}
+.app-screen.dark:not(.welcome-screen){background:#23272B;color:#F7F5F1}
+.screen-title{color:#23272B;font:500 31px/1.13 var(--serif);letter-spacing:-.02em}
+.eyebrow{color:#806D54;letter-spacing:.13em}
+.screen-copy,.muted,.q-meta,.privacy-note{color:#64666B}
+.brand-mini{color:#4E4B48;font:500 17px var(--serif);letter-spacing:.08em}
+.brand-mini img{max-width:30px}
+.primary-btn,.secondary-btn,.ghost-btn{min-height:48px;border-radius:11px;font-size:15px;font-weight:650}
+.primary-btn,.primary-btn.wine,.primary-btn:not(.secondary-btn){background:#23272B;color:#FFFFFF;border:1px solid #23272B;box-shadow:none}
+.primary-btn:hover,.primary-btn.wine:hover{background:#3F4348}
+.secondary-btn{background:#FFFFFF;color:#23272B;border:1px solid #A7A29A}
+.secondary-btn:hover{background:#F3F0EB}
+.ghost-btn,.text-btn{color:#42484C}
+.input,.select,.textarea,input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#C6C1B9;color:#23272B;background:#FFFFFF;border-radius:10px}
+.input:focus,select:focus,textarea:focus{border-color:#426D85;box-shadow:0 0 0 3px rgba(66,109,133,.14)}
+.choice{background:#FFFFFF;border:1px solid #DDD9D2;border-radius:12px;color:#23272B;min-height:48px}
+.choice:hover,.choice.selected,.choice:has(input:checked){background:#F1EEE9;border-color:#918374;color:#23272B}
+.choice input,.legal-row input{accent-color:#23272B}
+.choice span,.choice strong{color:#23272B}
+.choice i{border-color:#8D8881}
+.choice.selected i:after{background:#23272B}
+.legal-card,.info-card,.match-card,.plan-card,.message-card,.plan-card{background:#FFFFFF;border:1px solid #DDD9D2;box-shadow:0 6px 28px rgba(35,39,43,.04);border-radius:16px}
+.info-card h2,.plan-card h2,.recommend-person h2{color:#23272B;font-weight:500}
+.info-card p{color:#55565A}
+.badge{background:#EEEAE4;color:#41464A}
+.badge.gold,.badge.wine{background:#E8E1D7;color:#594D3D}
+.badge.green{background:#E6F0E9;color:#287253}
+.progress,progress{accent-color:#23272B}
+.progress i{background:#806D54}
+.recommend-card{background:#FFFFFF;color:#23272B;border:1px solid #DDD9D2;box-shadow:0 10px 36px rgba(35,39,43,.07);border-radius:20px;padding:22px;min-height:auto}
+.recommend-card::after{display:none}
+.recommend-person h2{font:500 26px/1.2 Georgia,serif;margin:0}
+.recommend-person p{color:#64666B}
+.recommend-card li{color:#43464A}
+.recommend-card .badge{margin-top:10px}
+.avatar{background:#EEEAE4;color:#4F5154;border:1px solid #DAD2C8;box-shadow:none}
+.profile-hero{background:#FFFFFF;border-radius:16px;border:1px solid #DDD9D2;padding:16px}
+.candidate-hero{background:#EEEAE4}
+.candidate-hero:after{background:#23272B;color:#FFFFFF}
+.domain{border-bottom-color:#E4DED8}
+.domain-head b,.price{color:#42484C}
+.domain p{color:#64666B}
+.loading-orbit{border-color:#DAD2C8}.loading-orbit:before,.loading-orbit:after{background:#B8A78F}
+.waiting-icon{background:#EEEAE4;color:#23272B}
+.bubble,.bubble:not(.own){background:#FFFFFF;color:#23272B;border:1px solid #DDD9D2}
+.bubble.own,.bubble.mine{background:#23272B;color:#FFFFFF;border-color:#23272B}
+.chat-input{background:#F7F5F1}
+.day.selected{background:#23272B;border-color:#23272B}
+.setting-row,.boundary,.safety-option{border-bottom-color:#DDD9D2}
+.payment-card{background:#23272B;color:#FFFFFF}
+.danger-btn{background:rgb(246 247 248);color:rgb(78 93 108);border-color:rgb(88 103 117)}
+#bottom-nav{background:rgba(255,255,255,.96);border-top-color:#DDD9D2}
+#bottom-nav button{color:#656B70}
+#bottom-nav button.active{background:#EEEAE4;color:#23272B}
+#toast{background:#23272B;color:#FFFFFF;border-color:#B8A78F}
+dialog{border:1px solid #DDD9D2;background:#FFFFFF;color:#23272B}
+dialog::backdrop{background:rgba(35,39,43,.65)}
+/* Editorial Why SVAHA page gets the new porcelain reading experience. */
+.app-screen.why-screen{background:#F7F5F1;color:#23272B}
+.why-page .eyebrow{color:#806D54}
+.why-hero .screen-title{color:#23272B;font-weight:500}
+.why-hero>p,.why-page p{color:#45484B}
+.why-section{border-top-color:#DDD9D2}
+.why-section h2{color:#23272B;font-weight:500}
+.why-steps li::marker{color:#806D54}
+.why-benefits li{border-bottom-color:#DDD9D2}
+.why-benefits h3{color:#303438}
+.why-story{background:#FFFFFF;color:#23272B;border:1px solid #DDD9D2}
+.why-story h2{color:#23272B}
+.why-page .why-demo{color:#64666B}
+.why-closing .secondary-btn{background:#23272B;color:#FFFFFF}
+.photo-locked{background:#EEEAE4;color:#23272B}
+.photo-example{background:#303438;color:#FFFFFF}
+.photo-example-shape{background:radial-gradient(circle at 50% 26%,#DAD2C8 0 17px,transparent 18px),radial-gradient(ellipse at 50% 100%,#DAD2C8 0 36px,transparent 37px)}
+.video-stage{background:#23272B}
+.video-self{background:#404347}
+.video-clock{color:#23272B}
+/* Legible compatibility explanation. The existing evaluator must provide a
+   validated V5 score before any real percentage is rendered. */
+.svaha-score-placeholder{background:#FFFFFF;border:1px solid #DDD9D2;border-radius:18px;padding:24px 16px;margin:16px 0;text-align:center}
+.svaha-score-placeholder strong{display:block;font:500 56px/1.1 Georgia,serif;color:#23272B}
+.svaha-score-placeholder span{display:block;font-size:13px;color:#64666B;margin-top:8px}
+.svaha-score-placeholder p{font-size:13px;color:#64666B;line-height:1.5}
+.svaha-value-list{display:grid;gap:10px;margin:14px 0}
+.svaha-value-list>div{background:#FFFFFF;border:1px solid #DDD9D2;border-radius:12px;padding:14px}
+.svaha-value-list b{font-weight:650;color:#23272B}
+/* The approved hero artwork stays 100% original, with no overlays or filters. */
+.app-screen.welcome-screen{padding:0;background:rgb(14 35 55);color:#fff}
+.welcome-full img{filter:none}
+.welcome-footer{background:rgb(14 35 55);color:#EADBCF}
+.welcome-login{color:#E1C892}
+@media(min-width:861px){.screen-map{scrollbar-color:#737477 #24282C}}
+@media(max-width:860px){.prototype-shell{display:block}.phone{width:min(460px,100%)}.screen-map{background:#24282C}.app-screen:not(.welcome-screen){padding:28px 22px 96px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

@@ -1,0 +1,163 @@
+:root {
+  --v47-deep-blue: #0b2032;
+  --v47-sapphire: #17374d;
+  --v47-smoky-blue: #60798b;
+  --v47-gold: #d4a45e;
+  --v47-champagne: #f3d8a5;
+  --v47-porcelain: #f6f1ea;
+}
+
+[hidden] { display: none !important; }
+.v47-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+body:has(.welcome-screen) { background: var(--v47-deep-blue); }
+.v47-product .prototype-shell { display: block; width: 100%; margin-inline: auto; }
+.v47-product .stage { margin-inline: auto; }
+.v47-product .stage-top { height: auto; }
+.v47-product .stage-top .v47-home-link { margin-right: auto; }
+.stage-top .v47-home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding-inline: .75rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.v47-product .stage:has(.welcome-screen),
+.v47-product .stage:has(.welcome-screen) .phone,
+.v47-product .welcome-screen {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.v47-product .stage:has(.welcome-screen) .stage-top,
+.v47-product .stage:has(.welcome-screen) .stage-note { display: none; }
+
+.v47-home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--v47-deep-blue);
+  color: var(--v47-porcelain);
+}
+.v47-product .v47-home { min-height: 100svh; }
+.v47-cover {
+  position: relative;
+  width: min(100%, max(260px, 56.28svh), 470px);
+  aspect-ratio: 941 / 1672;
+  container-type: inline-size;
+}
+.v47-poster { display: block; width: 100%; height: auto; }
+.v47-cover button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0;
+  white-space: nowrap;
+  font-family: system-ui, sans-serif;
+  line-height: 1.1;
+  cursor: pointer;
+}
+.v47-start {
+  inset: 82.4% 10.7% auto;
+  height: max(44px, 8%);
+  gap: 4cqw;
+  color: #181208;
+  background: linear-gradient(165deg, #ffebc3 5%, var(--v47-champagne) 47%, var(--v47-gold) 94%);
+  border: 1px solid #e9c181;
+  border-radius: 100vw;
+  font-size: clamp(.875rem, 4.6cqw, 1.35rem);
+  font-weight: 650;
+}
+.v47-start span { font-size: 1.2em; }
+.v47-login {
+  inset: max(90.9%, calc(82.4% + 44px)) 24% auto;
+  height: max(44px, 5%);
+  background: radial-gradient(ellipse at center, #0b2032 53%, #0b203200 78%);
+  border: 0;
+  border-radius: .25rem;
+  color: var(--v47-porcelain);
+  font-size: clamp(.75rem, 3.15cqw, 1rem);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.v47-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 1.25rem;
+  padding: .25rem .75rem 0;
+}
+.v47-links :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--v47-champagne);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.v47-home :is(a, button):focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.v47-note { margin: 0; padding: 0 .75rem .75rem; color: #e7e2da; font-size: .875rem; text-align: center; }
+
+.v47-demo .v47-cover { width: min(100%, 470px); }
+.v47-demo .v47-home .v47-links a { display: none; }
+.v47-demo .v47-home-link[data-route] { display: none; }
+.v47-product .v47-demo-exit { display: none; }
+
+/* Keep both navigation controls visible at the narrowest supported width.
+   The demonstration shell may wrap its long screen label; product cover stays untouched. */
+@media (max-width: 360px) {
+  .v47-demo .stage-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+  }
+  .v47-demo .stage-top .v47-demo-exit {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .v47-demo .stage-top #screen-label {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .v47-demo .stage-top #mobile-map {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 44px;
+  }
+}

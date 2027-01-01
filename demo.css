@@ -1,0 +1,35 @@
+/* Source styles are from V4.7; only the isolated presentation shell differs. */
+.demo-theme-label{display:flex;align-items:center;gap:8px}
+.v47-product .stage:not(:has(.welcome-screen)){width:min(100%,720px);min-height:100svh;justify-content:flex-start;padding:24px 16px}
+.v47-product .stage:not(:has(.welcome-screen)) .phone{width:min(100%,630px);max-width:none;height:auto;min-height:0;margin-inline:auto;overflow:visible}
+.v47-product .app-screen:not(.welcome-screen){height:auto;min-height:440px;overflow:visible;padding:20px;border-radius:inherit}
+.v47-product .stage-top{width:100%;max-width:630px;justify-content:space-between;display:flex;gap:8px;align-items:center;padding:6px 2px 16px}
+.v47-product .stage-note{margin-top:18px;text-align:center}
+.qa-panel{gap:14px}.qa-panel h1,.qa-panel h2,.qa-panel h3,.qa-panel p{margin:0}
+.qa-panel fieldset{border:1px solid var(--color-border);border-radius:12px;padding:12px}
+.qa-panel .qa-check{min-height:44px;display:flex;align-items:center;gap:11px}
+.qa-panel .qa-check input{flex:0 0 20px}.qa-panel .qa-check span{flex:1}
+.demo-badge{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--color-muted);display:flex;align-items:center;gap:8px}
+.demo-badge img{width:28px;height:28px;object-fit:contain}
+.demo-card{display:grid;gap:10px;padding:16px;border:1px solid var(--color-border);border-radius:16px;background:var(--color-bg)}
+.demo-card strong{font-size:1.1em}.demo-card small{line-height:1.45}
+.demo-step{font-size:14px;color:var(--color-muted);line-height:1.5}
+.demo-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.demo-row>button{flex:1;min-width:120px}
+.demo-chat{display:grid;gap:12px}
+.demo-chat .demo-bubble{max-width:90%;padding:12px 14px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-bg)}
+.demo-chat .demo-bubble.own{justify-self:end;border-color:var(--v47-gold)}
+.demo-profile{display:flex;align-items:center;gap:14px}.demo-avatar{width:70px;height:70px;flex:0 0 70px;display:grid;place-items:center;background:var(--v47-deep-blue);color:var(--v47-champagne);border:1px solid var(--v47-gold);border-radius:50%;font:30px Georgia,serif}
+.demo-mock-media{aspect-ratio:16/10;background:var(--v47-deep-blue);color:var(--v47-champagne);border:1px solid var(--v47-gold);border-radius:16px;display:grid;place-items:center;text-align:center;padding:20px;font:600 18px Georgia,serif}
+.demo-progress{height:8px;width:100%;accent-color:var(--v47-gold)}
+.demo-route-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.demo-route-nav button{padding:8px}
+.demo-note{line-height:1.5;color:var(--color-muted)}
+.demo-result{border:1px solid var(--v47-gold);border-radius:16px;padding:14px;display:grid;gap:8px}
+.demo-home-label{text-align:center;color:#f3d8a5;padding:8px 12px 4px;font-size:11px;letter-spacing:.14em}
+.demo-home-tools{color:#f3d8a5;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:0 12px 14px}
+.demo-home-tools .v47-theme{background:#0b2032;color:#f3d8a5;border:1px solid #d4a45e}
+.demo-home-tools button{color:#f3d8a5;border:0;background:transparent;text-decoration:underline;min-height:44px}
+.demo-error{color:var(--color-accent);font-weight:600}
+@media(max-width:390px){.v47-product .stage:not(:has(.welcome-screen)){padding:12px 8px}.v47-product .app-screen:not(.welcome-screen){padding:14px 12px}.demo-row>button{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}

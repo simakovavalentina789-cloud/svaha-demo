@@ -1,0 +1,345 @@
+:root[data-theme] {
+  --color-black: #000;
+  --color-gold-line: #d4a45e70;
+  --color-gold-haze: #d4a45e09;
+  --color-champagne-glint: #f3d8a533;
+  --color-lettering-highlight: #fff0c8;
+  --color-lettering-shadow: #dbac61;
+  --color-depth: #0614204d;
+  --color-film-muted: #c3d1db;
+  --color-ink-wash: #06142018;
+  --color-bronze-wash: #a1835926;
+  --color-chat-meta: #ccdae1;
+  --color-white-rule: #ffffff36;
+  --color-warm-wash: #d4a45e22;
+  --color-scrim: #061420aa;
+  --color-voice-muted: #b6c8d6;
+  --color-voice-track: #bed2de;
+  color-scheme: dark;
+  --color-navy: #0b2032;
+  --color-gold: #d4a45e;
+  --color-smoky: #60798b;
+  --color-sapphire: #17374d;
+  --color-porcelain: #f6f1ea;
+  --color-champagne: #f3d8a5;
+  --color-bronze: #a18359;
+  --color-day-surface: #fffaf3;
+  --color-day-muted: #40596c;
+  --color-day-line: #6a7b86;
+  --color-day-accent: #714a17;
+  --color-white: #ffffff;
+  --color-bg: var(--color-navy);
+  --color-surface: var(--color-sapphire);
+  --color-text: var(--color-porcelain);
+  --color-muted: #c3d1db;
+  --color-accent: var(--color-champagne);
+  --color-on-accent: var(--color-navy);
+  --color-border: #8ca3b5;
+  --color-focus: var(--color-champagne);
+  --color-orbit-border: #577084;
+  --font-classic-display: Georgia, "Times New Roman", serif;
+  --font-classic-body: Arial, sans-serif;
+  --font-display: "Literata", var(--font-classic-display);
+  --font-body: "Inter", var(--font-classic-body);
+  --size-target: 3rem;
+  --size-primary: 3.5rem;
+  --size-field: 3.25rem;
+  --font-leading: 1.6;
+  --font-size-small: 0.9375rem;
+  --font-size-body: 1.0625rem;
+  --font-size-section: clamp(1.95rem, 4vw, 3.75rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --radius-1: 0.3125rem;
+  --radius-2: 0.625rem;
+  --radius-3: 0.875rem;
+  --color-ink: #061420;
+  --color-gold-light: #fff1ce;
+  --motion-logo: 780ms;
+  --motion-ring: 820ms;
+  --motion-mutual: 740ms;
+  --motion-cover: 450ms;
+  --motion-duration: 280ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="day"] {
+  color-scheme: light;
+  --color-bg: var(--color-porcelain);
+  --color-surface: var(--color-day-surface);
+  --color-text: var(--color-navy);
+  --color-muted: var(--color-day-muted);
+  --color-accent: var(--color-day-accent);
+  --color-on-accent: var(--color-white);
+  --color-border: var(--color-day-line);
+  --color-focus: var(--color-day-accent);
+  --color-orbit-border: #a18359;
+}
+
+:root[data-theme="comfort"] {
+  color-scheme: dark;
+  --color-bg: #071724;
+  --color-surface: #132d41;
+  --color-text: var(--color-white);
+  --color-muted: #e2edf4;
+  --color-accent: #ffe4af;
+  --color-on-accent: #071724;
+  --color-border: #b6c8d6;
+  --color-focus: var(--color-white);
+  --color-orbit-border: #b6c8d6;
+  --font-size-body: 1.25rem;
+  --font-leading: 1.75;
+  --size-target: 3.5rem;
+  --size-primary: 4rem;
+  --size-field: 3.75rem;
+  --font-size-small: 1.125rem;
+  --motion-duration: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme] { --motion-duration: 0ms; }
+}
+
+
+[data-typography="classic"] {
+  --font-display: var(--font-classic-display);
+  --font-body: var(--font-classic-body);
+}
+
+.qa-panel {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: var(--v47-deep-blue);
+}
+.qa-panel form, .qa-panel fieldset, .qa-panel form label {
+  display: grid;
+  gap: .75rem;
+  min-inline-size: 0;
+}
+.qa-panel form .qa-check {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+}
+.qa-panel input:not([type="checkbox"], [type="radio"]), .qa-panel select, .qa-panel textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .6rem;
+  border: 1px solid var(--v47-smoky-blue);
+  border-radius: .5rem;
+  font: inherit;
+  color: inherit;
+  background: white;
+}
+.qa-panel input:is([type="checkbox"], [type="radio"]) {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+#capture-mode .qa-check {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+}
+#capture-mode input { flex: 0 0 auto; }
+.qa-panel :focus-visible { outline: 2px solid var(--v47-sapphire); outline-offset: 3px; }
+.qa-panel button { min-height: 44px; }
+.qa-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+#qa-error:empty { display: none; }
+.qa-quality:empty { margin: 0; }
+.qa-media {
+  display: block;
+  max-width: 100%;
+  max-height: 28rem;
+  border-radius: .75rem;
+}
+.qa-panel [hidden] { display: none; }
+
+.qa-comparison {
+  display: grid;
+  gap: .75rem;
+  margin: 0;
+}
+.qa-comparison div {
+  padding: .8rem 1rem;
+  border: 1px solid var(--v47-smoky-blue);
+  border-radius: .75rem;
+}
+.qa-comparison dt { font-weight: 600; }
+.qa-comparison dd { margin: .25rem 0 0; }
+
+.qa-candidate-card {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--v47-gold);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.qa-readiness {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.qa-readiness li {
+  padding: 1rem;
+  border: 1px solid var(--v47-smoky-blue);
+  border-radius: .75rem;
+}
+.qa-readiness p { margin: .35rem 0; }
+
+/* Small contextual help, not a second screen and not a free chat. */
+.qa-application-guide {
+  border: 1px solid var(--v47-gold);
+  border-radius: .9rem;
+  padding: .75rem 1rem;
+  min-inline-size: 0;
+  color: var(--v47-deep-blue);
+}
+.qa-application-guide summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  align-content: center;
+}
+.qa-application-guide small { display: block; margin: .3rem 0 .7rem; }
+.qa-guide-topics { display: flex; flex-wrap: wrap; gap: .5rem; }
+.qa-guide-topics button {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  max-width: 100%;
+}
+.qa-guide-topics [aria-pressed="true"] {
+  color: white;
+  background: var(--v47-deep-blue);
+  border-color: var(--v47-gold);
+}
+.qa-application-guide p { margin: .7rem 0 0; line-height: 1.55; overflow-wrap: anywhere; }
+.qa-application-guide p:empty { display: none; }
+
+/* Keep registration inside the narrow phone panel, including long Cyrillic labels. */
+.qa-panel:has(input[name="phone"]) {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+/* V4.7 keeps its approved artwork and overlay independently of the reading palette. */
+:root[data-theme] body:not(:has(.welcome-screen)) {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+:root[data-theme] .stage-top {
+  flex-wrap: wrap;
+  color: var(--color-text);
+  font: var(--font-size-small)/1.3 var(--font-body);
+}
+:root[data-theme] .stage-top .v47-home-link {
+  font: inherit;
+  min-height: var(--size-target);
+}
+:root[data-theme] .stage-note { color: var(--color-muted); }
+:root[data-theme] .v47-theme {
+  width: auto;
+  max-width: 100%;
+  min-height: var(--size-target);
+  padding-inline: var(--space-3);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2);
+  font: var(--font-size-small)/1.3 var(--font-body);
+  cursor: pointer;
+}
+:root[data-theme] .stage-top :focus-visible,
+:root[data-theme] .app-screen:not(.welcome-screen) :focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.v47-home .v47-theme:focus-visible { outline: 3px solid var(--color-white); outline-offset: 2px; }
+
+:root[data-theme] .phone:not(:has(.welcome-screen)),
+:root[data-theme] .app-screen:not(.welcome-screen) {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+:root[data-theme] .app-screen:not(.welcome-screen) {
+  font: var(--font-size-body)/var(--font-leading) var(--font-body);
+  overflow-wrap: anywhere;
+}
+:root[data-theme] .qa-panel {
+  grid-template-columns: minmax(0, 1fr);
+  color: inherit;
+}
+:root[data-theme] .qa-panel :is(h1,h2,h3),
+:root[data-theme] .why-page :is(h1,h2,h3) {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  line-height: 1.2;
+}
+:root[data-theme] .qa-panel h1 { font-size: 1.65em; }
+:root[data-theme] .app-screen:not(.welcome-screen) :is(p,li,dt,dd,label,summary,fieldset,legend,.brand-mini,.qa-application-guide) {
+  color: var(--color-text);
+}
+:root[data-theme] .app-screen:not(.welcome-screen) :is(small,.eyebrow,.brand-mini) {
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+:root[data-theme] .app-screen:not(.welcome-screen) :is(a,#qa-error),
+:root[data-theme] .why-steps li::marker {
+  color: var(--color-accent);
+}
+:root[data-theme] .why-page .why-story { background: var(--color-bg); color: var(--color-text); }
+:root[data-theme] :is(.qa-readiness li,.qa-comparison div,.qa-candidate-card,.qa-application-guide,.qa-panel fieldset) {
+  border-color: var(--color-border);
+}
+:root[data-theme] .qa-panel :is(input:not([type=checkbox],[type=radio]),select,textarea) {
+  min-height: var(--size-field);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border-color: var(--color-border);
+  font: inherit;
+}
+:root[data-theme] .qa-panel ::placeholder { color: var(--color-muted); opacity: 1; }
+:root[data-theme] .qa-panel :is(.qa-check,summary) { min-height: var(--size-target); }
+:root[data-theme] .qa-panel input { accent-color: var(--color-accent); }
+:root[data-theme] .app-screen:not(.welcome-screen) button {
+  min-height: var(--size-target);
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font: 600 var(--font-size-body)/1.4 var(--font-body);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  border: 1px solid var(--color-border);
+}
+:root[data-theme] .app-screen:not(.welcome-screen) :is(button.primary-btn, button[aria-pressed=true]) {
+  min-height: var(--size-primary);
+  background: var(--color-accent) !important; /* Override inherited V4.6 hover gradient. */
+  color: var(--color-on-accent) !important;
+  font-size: var(--font-size-body) !important;
+}
+:root[data-theme] .app-screen button:not(:disabled):hover { text-decoration: underline; }
+:root[data-theme=comfort] .stage *,
+:root[data-theme=comfort] .stage *::before,
+:root[data-theme=comfort] .stage *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (max-width: 390px) {
+  :root[data-theme] .qa-panel { padding-inline: 0; }
+}
